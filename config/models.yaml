@@ -1,0 +1,49 @@
+# MirAI Model Configuration
+
+orchestrator:
+  model_id: "google/gemma-2b-it"
+  type: "transformers"
+  quantization: "4bit"
+  max_new_tokens: 256
+  temperature: 0.7
+  role: "route incoming requests to the appropriate specialist model"
+
+specialists:
+  hacking_7b:
+    model_id: "teknium/OpenHermes-2.5-Mistral-7B"
+    type: "llama_cpp"
+    quantization: "Q4_K_M"
+    max_new_tokens: 2048
+    temperature: 0.8
+    system_prompt: "You are a cybersecurity specialist with deep knowledge of offensive and defensive security techniques."
+
+  coding_7b:
+    model_id: "WizardLM/WizardCoder-Python-7B-V1.0"
+    type: "llama_cpp"
+    quantization: "Q4_K_M"
+    max_new_tokens: 4096
+    temperature: 0.2
+    system_prompt: "You are an expert software engineer. Write clean, efficient, well-documented code."
+
+  roleplay_7b:
+    model_id: "Sao10K/MythoMax-L2-13b"
+    type: "llama_cpp"
+    quantization: "Q4_K_M"
+    max_new_tokens: 2048
+    temperature: 0.9
+    system_prompt: "You are a creative storyteller and roleplay specialist."
+
+  uncensored_7b:
+    model_id: "cognitivecomputations/dolphin-2.2.1-mistral-7b"
+    type: "llama_cpp"
+    quantization: "Q4_K_M"
+    max_new_tokens: 2048
+    temperature: 0.7
+    system_prompt: "You are an uncensored AI assistant."
+
+voice:
+  csm_1b:
+    model_id: "sesame/csm-1b"
+    type: "csm"
+    sample_rate: 24000
+    speaker_id: 0
